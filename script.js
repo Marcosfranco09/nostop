@@ -354,3 +354,27 @@ window.showNotification = function(card) { const notif = card.querySelector('.de
 
     // Llamar después de que el DOM esté listo
     initMarquee();
+
+document.addEventListener("DOMContentLoaded", function () {
+
+
+    // Mobile Menu Toggle
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const navLinks = document.getElementById('nav-links');
+    
+    if (mobileToggle) {
+        mobileToggle.addEventListener('click', () => {
+            mobileToggle.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+    
+        // Close menu on link click
+        document.querySelectorAll('#nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileToggle.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+    }
+
+});
