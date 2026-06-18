@@ -300,3 +300,57 @@ window.showNotification = function(card) { const notif = card.querySelector('.de
         // Iniciar un poco después de cargar
         setTimeout(typeCode, 1500);
     }
+
+    // =========================================
+    // INFINITE VERTICAL MARQUEE (JS pixel-perfect)
+    // Solución definitiva: trabaja con píxeles reales
+    // medidos DESPUÉS de que las imágenes cargan.
+    // =========================================
+    function initMarquee() {
+        const columns = document.querySelectorAll('.marquee-column');
+        if (!columns.length) return;
+
+        columns.forEach((col, i) => {
+            const inner = col.querySelector('.marquee-inner');
+            if (!inner) return;
+
+            // Clonar el contenido y pegarlo justo debajo (loop infinito)
+            const clone = inner.cloneNode(true);
+            col.appendChild(clone);
+
+            const speed = 0.5; // píxeles por frame (~30px/s a 60fps)
+            const direction = col.classList.contains('down') ? -1 : 1;
+            let pos = direction === -1 ? -inner.scrollHeight : 0;
+
+            function tick() {
+                pos -= speed * direction;
+
+                // Cuando pos llega al final de un set, resetear sin salto
+                if (direction === 1 && pos <= -inner.scrollHeight) {
+                    pos += inner.scrollHeight;
+                }
+                if (direction === -1 && pos >= 0) {
+                    pos -= inner.scrollHeight;
+                }
+
+                inner.style.transform = `translateY(${pos}px)`;
+                clone.style.transform = `translateY(${pos}px)`;
+                requestAnimationFrame(tick);
+            }
+
+            // Esperar a que todas las imágenes de la columna carguen
+            const imgs = col.querySelectorAll('img');
+            let loaded = 0;
+            const onLoad = () => {
+                loaded++;
+                if (loaded >= imgs.length) requestAnimationFrame(tick);
+            };
+            imgs.forEach(img => {
+                if (img.complete) onLoad();
+                else img.addEventListener('load', onLoad);
+            });
+        });
+    }
+
+    // Llamar después de que el DOM esté listo
+    initMarquee();

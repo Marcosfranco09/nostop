@@ -1258,52 +1258,32 @@ h1, h2, h3, h4, h5, h6 {
     flex: 1;
     overflow: hidden;
     position: relative;
-    display: flex;
-    flex-direction: column;
 }
 
-.marquee-track {
+/* El padre animado contiene 2 copias idénticas de las imágenes.
+   Al moverse -50% de su propia altura total, llega exactamente al inicio
+   de la segunda copia, haciendo el loop matemáticamente perfecto. */
+.marquee-inner {
     display: flex;
     flex-direction: column;
     will-change: transform;
 }
 
-.marquee-track img {
+.img-wrapper {
+    padding-bottom: 1rem;
+    box-sizing: border-box;
+}
+
+.img-wrapper img {
     width: 100%;
     height: auto;
     border-radius: 12px;
     object-fit: cover;
     display: block;
-    margin-bottom: 1rem;
 }
 
-/* Animations */
-.marquee-column.up .marquee-track {
-    animation: scroll-up 6s linear infinite;
-}
+/* Animaciones controladas por JS (ver script.js → initMarquee) */
 
-.marquee-column.down .marquee-track {
-    transform: translateY(-50%);
-    animation: scroll-down 6s linear infinite;
-}
-
-@keyframes scroll-up {
-    0% {
-        transform: translateY(0);
-    }
-    100% {
-        transform: translateY(-50%);
-    }
-}
-
-@keyframes scroll-down {
-    0% {
-        transform: translateY(-50%);
-    }
-    100% {
-        transform: translateY(0);
-    }
-}
 
 @media (max-width: 768px) {
     .vertical-marquee-container {
